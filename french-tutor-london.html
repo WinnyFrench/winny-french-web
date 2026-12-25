@@ -160,6 +160,13 @@ form.book .cta{width:100%;text-align:center;margin-top:6px}
 .tutor h3{font-size:19px;margin:0 0 8px}
 .tutor p{font-size:14px;color:var(--muted);text-align:left;line-height:1.55}
 .req{color:#9f1d1d;font-weight:800}
+
+.terms-agree{display:flex;gap:10px;align-items:flex-start;margin:4px 0 8px}
+.terms-agree input.terms-agree-box{width:18px;height:18px;margin-top:3px;flex:0 0 auto;padding:0}
+.terms-agree label{font-weight:600;font-size:13px;line-height:1.45;margin:0}
+.terms-agree a{color:var(--blue);font-weight:700}
+.terms-error{color:#E63329;font-size:13px;font-weight:600;margin:0 0 12px}
+.terms-error[hidden]{display:none}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Service", "serviceType": "Online French tutoring", "provider": {"@type": "EducationalOrganization", "@id": "https://winnyfrench.com/#organization", "name": "Winny French", "legalName": "Winny French", "sameAs": ["https://maps.google.com/?cid=17443929428558469191"], "url": "https://winnyfrench.com/"}, "areaServed": {"@type": "City", "name": "London", "containedInPlace": {"@type": "AdministrativeArea", "name": "Ontario"}}, "description": "Affordable online French tutoring for London, Ontario students and adults: core French, French immersion, high school, and exam preparation, with group classes from $25 per student per hour.", "offers": {"@type": "Offer", "priceCurrency": "CAD", "price": "25", "url": "https://winnyfrench.com/french-tutor-london"}}
@@ -287,6 +294,8 @@ form.book .cta{width:100%;text-align:center;margin-top:6px}
 <input type="hidden" name="utm_term" value="">
 <input type="hidden" name="landing_page" value="">
 <input type="hidden" name="referrer" value="">
+<div class="terms-agree"><input class="terms-agree-box" id="terms-bookForm" type="checkbox" name="Terms agreement" value="Agreed to the Terms and Conditions (Last updated: December 25, 2026)" required aria-required="true" aria-describedby="terms-err-bookForm"><label for="terms-bookForm">I have read and agree to the <a href="/terms" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Terms and Conditions</a> <span class="req">*</span></label></div>
+<p class="terms-error" id="terms-err-bookForm" role="alert" hidden></p>
 <button type="submit" class="cta">Book Your Free Class</button>
 <div id="formStatus" role="status" aria-live="polite"></div>
 <p class="formnote">Fields marked * are required. We reply within 24 hours. Your details are only used to arrange your trial class.</p>
@@ -366,6 +375,7 @@ var r=f.querySelector('input[name="referrer"]');if(r&&document.referrer&&documen
 <a href="/faq">FAQ</a>
 <a href="/contact">Contact</a>
 <a href="/privacy">Privacy</a>
+<a href="/terms">Terms</a>
 </div>
 <small>Online French tutoring across Canada &copy; Winny French</small>
 <div style="opacity:.5;font-size:12px;line-height:1.5;margin-top:8px">Winny French, the paid online tutoring service &middot; Based in Ontario, online across Canada<br>Winny French for Kids (Corporations Canada nonprofit 1687619-6) is Winny French's separate not-for-profit community program that sponsors schools, festivals and events.</div>
@@ -517,5 +527,6 @@ status.textContent = 'Something went wrong. Please call or text (647) 389-4958 a
 </script>
 
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0f710da95a134018a2f9a80e820a8de6"}'></script>
+<script defer src="/wf-terms.js"></script>
 </body>
 </html>

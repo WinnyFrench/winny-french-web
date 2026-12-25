@@ -161,6 +161,13 @@ form.book .cta{width:100%;text-align:center;margin-top:6px}
 .tutor p{font-size:14px;color:var(--muted);text-align:left;line-height:1.55}
 .langtoggle{display:inline-block;font-weight:800;font-size:14px;color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:7px 13px;text-decoration:none}.langtoggle:hover{background:var(--soft)}
 .req{color:#9f1d1d;font-weight:800}
+
+.terms-agree{display:flex;gap:10px;align-items:flex-start;margin:4px 0 8px}
+.terms-agree input.terms-agree-box{width:18px;height:18px;margin-top:3px;flex:0 0 auto;padding:0}
+.terms-agree label{font-weight:600;font-size:13px;line-height:1.45;margin:0}
+.terms-agree a{color:var(--blue);font-weight:700}
+.terms-error{color:#E63329;font-size:13px;font-weight:600;margin:0 0 12px}
+.terms-error[hidden]{display:none}
 </style>
 <script defer src="/wf-analytics.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ContactPage", "name": "Contact Winny French", "url": "https://winnyfrench.com/contact", "about": {"@type": "EducationalOrganization", "@id": "https://winnyfrench.com/#organization", "name": "Winny French", "url": "https://winnyfrench.com/", "telephone": "+1-647-389-4958", "contactPoint": {"@type": "ContactPoint", "telephone": "+1-647-389-4958", "contactType": "customer service", "areaServed": "CA", "availableLanguage": ["en", "fr"]}}}</script>
@@ -235,6 +242,8 @@ form.book .cta{width:100%;text-align:center;margin-top:6px}
 <input type="hidden" name="utm_term" value="">
 <input type="hidden" name="landing_page" value="">
 <input type="hidden" name="referrer" value="">
+<div class="terms-agree"><input class="terms-agree-box" id="terms-bookForm" type="checkbox" name="Terms agreement" value="Agreed to the Terms and Conditions (Last updated: December 25, 2026)" required aria-required="true" aria-describedby="terms-err-bookForm"><label for="terms-bookForm">I have read and agree to the <a href="/terms" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Terms and Conditions</a> <span class="req">*</span></label></div>
+<p class="terms-error" id="terms-err-bookForm" role="alert" hidden></p>
 <button type="submit" class="cta">Book Your Free Class</button>
 <div id="formStatus" role="status" aria-live="polite"></div>
 <p class="formnote">Fields marked * are required. We reply within 24 hours. Your details are only used to arrange your class. See our <a href="/privacy" style="color:var(--blue);font-weight:600">Privacy Policy</a>.</p>
@@ -355,6 +364,7 @@ else { status.style.color = '#E63329'; status.textContent = 'Something went wron
 <a href="/faq">FAQ</a>
 <a href="/contact">Contact</a>
 <a href="/privacy">Privacy</a>
+<a href="/terms">Terms</a>
 <a href="/fr">Français</a>
 </div>
 <small>Online French tutoring across Canada &copy; Winny French</small>
@@ -439,5 +449,6 @@ else { status.style.color = '#E63329'; status.textContent = 'Something went wron
 </script>
 
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0f710da95a134018a2f9a80e820a8de6"}'></script>
+<script defer src="/wf-terms.js"></script>
 </body>
 </html>
