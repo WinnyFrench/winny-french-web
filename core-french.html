@@ -373,6 +373,13 @@ table.cost th{background:var(--navy);color:#fff}
 table.cost tr.us td{background:#eef0ff;font-weight:600}
 table.cost a{color:var(--blue)}
 
+
+.terms-agree{display:flex;gap:10px;align-items:flex-start;margin:4px 0 8px}
+.terms-agree input.terms-agree-box{width:18px;height:18px;margin-top:3px;flex:0 0 auto;padding:0}
+.terms-agree label{font-weight:600;font-size:13px;line-height:1.45;margin:0}
+.terms-agree a{color:var(--blue);font-weight:700}
+.terms-error{color:#E63329;font-size:13px;font-weight:600;margin:0 0 12px}
+.terms-error[hidden]{display:none}
 </style>
 <script defer src="/wf-analytics.js"></script>
 </head>
@@ -556,6 +563,8 @@ table.cost a{color:var(--blue)}
 <input type="hidden" name="utm_term" value="">
 <input type="hidden" name="landing_page" value="">
 <input type="hidden" name="referrer" value="">
+<div class="terms-agree"><input class="terms-agree-box" id="terms-trial-core" type="checkbox" name="Terms agreement" value="Agreed to the Terms and Conditions (Last updated: December 25, 2026)" required aria-required="true" aria-describedby="terms-err-trial-core"><label for="terms-trial-core">I have read and agree to the <a href="/terms" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Terms and Conditions</a> <span class="req">*</span></label></div>
+<p class="terms-error" id="terms-err-trial-core" role="alert" hidden></p>
 <button type="submit" class="cta">Book Your Free Class</button>
 <div class="formStatus" role="status" aria-live="polite"></div>
 <p class="privacy-line">Fields marked * are required. We reply within 24 hours. Your details are only used to arrange your class. See our <a href="/privacy">Privacy Policy</a>.</p>
@@ -649,6 +658,7 @@ form.reset();status.style.color='#0a8a4a';status.textContent=form.dataset.succes
 <a href="/faq">FAQ</a>
 <a href="/contact">Contact</a>
 <a href="/privacy">Privacy</a>
+<a href="/terms">Terms</a>
 <a href="/fr">Français</a>
 </div>
 <small>Online French tutoring across Canada &copy; Winny French</small>
@@ -732,5 +742,6 @@ form.reset();status.style.color='#0a8a4a';status.textContent=form.dataset.succes
 </script>
 
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0f710da95a134018a2f9a80e820a8de6"}'></script>
+<script defer src="/wf-terms.js"></script>
 </body>
 </html>

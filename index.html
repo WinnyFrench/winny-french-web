@@ -255,7 +255,14 @@ footer small{opacity:.5;font-size:12.5px}
 .press-meta cite{font-style:italic}
 .press-date{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.02em}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-/* press ticker */.press{padding:30px 0}.press-label{margin:0 0 18px}.press .wrap{overflow:hidden}.press-list{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px 48px;grid-template-columns:none}.press-list.is-ticker{flex-wrap:nowrap;justify-content:flex-start;width:max-content;gap:64px;animation:press-scroll 45s linear infinite}.press-list.is-ticker:hover,.press-list.is-ticker:focus-within{animation-play-state:paused}.press-list>li{grid-column:auto;flex:0 0 auto}.press-list a{min-height:48px;padding:0;background:none;border:0;border-radius:0;gap:8px}.press-list .press-name{position:static;width:auto;height:auto;margin:0;clip:auto;overflow:visible;white-space:normal;display:block;font-size:12px;font-weight:700;color:var(--navy);line-height:1.2;max-width:160px;text-align:center}.press-list .press-qual{display:none}.press-list a:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:8px}.press-name,.press-meta,.press-date{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.press-logo,.press-logo.stack{height:34px;width:auto;max-width:none}.press-logo.crest{height:40px;width:40px;border-radius:50%}.press-list a:hover .press-logo{opacity:.7}@keyframes press-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.press-list.is-ticker{animation:none;flex-wrap:wrap;justify-content:center;width:auto;gap:22px 48px}}</style>
+/* press ticker */.press{padding:30px 0}.press-label{margin:0 0 18px}.press .wrap{overflow:hidden}.press-list{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px 48px;grid-template-columns:none}.press-list.is-ticker{flex-wrap:nowrap;justify-content:flex-start;width:max-content;gap:64px;animation:press-scroll 45s linear infinite}.press-list.is-ticker:hover,.press-list.is-ticker:focus-within{animation-play-state:paused}.press-list>li{grid-column:auto;flex:0 0 auto}.press-list a{min-height:48px;padding:0;background:none;border:0;border-radius:0;gap:8px}.press-list .press-name{position:static;width:auto;height:auto;margin:0;clip:auto;overflow:visible;white-space:normal;display:block;font-size:12px;font-weight:700;color:var(--navy);line-height:1.2;max-width:160px;text-align:center}.press-list .press-qual{display:none}.press-list a:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:8px}.press-name,.press-meta,.press-date{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.press-logo,.press-logo.stack{height:34px;width:auto;max-width:none}.press-logo.crest{height:40px;width:40px;border-radius:50%}.press-list a:hover .press-logo{opacity:.7}@keyframes press-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.press-list.is-ticker{animation:none;flex-wrap:wrap;justify-content:center;width:auto;gap:22px 48px}}
+.terms-agree{display:flex;gap:10px;align-items:flex-start;margin:4px 0 8px}
+.terms-agree input.terms-agree-box{width:18px;height:18px;margin-top:3px;flex:0 0 auto;padding:0}
+.terms-agree label{font-weight:600;font-size:13px;line-height:1.45;margin:0}
+.terms-agree a{color:var(--blue);font-weight:700}
+.terms-error{color:#E63329;font-size:13px;font-weight:600;margin:0 0 12px}
+.terms-error[hidden]{display:none}
+</style>
 <script type="application/ld+json">
 {
 "@context": "https://schema.org",
@@ -336,7 +343,7 @@ footer small{opacity:.5;font-size:12.5px}
 {
 "@type": "Question",
 "name": "How does billing work?",
-"acceptedAnswer": { "@type": "Answer", "text": "There is no registration fee. Classes are billed upfront. Before each month begins, we'll send you an invoice for that month's upcoming classes, and we expect payment before classes start. We take e-transfer to accounting@winnyfrench.com. If a payment is overdue by a few days after you receive your invoice, there's an extra $15 late fee. We'll make sure to send reminders so you can avoid the fee." }
+"acceptedAnswer": { "@type": "Answer", "text": "There is no registration fee. Classes are billed monthly and upfront. The invoice goes out on the 1st of each month for that month's upcoming classes, and payment is due the day the invoice is sent. We take Interac e-Transfer to accounting@winnyfrench.com. If the invoice is still unpaid, we send a reminder the next day (the 2nd). A $15 late payment fee applies once payment is four days late (the 5th for an invoice sent on the 1st)." }
 },
 {
 "@type": "Question",
@@ -613,6 +620,8 @@ footer small{opacity:.5;font-size:12.5px}
 <input type="hidden" name="utm_term" value="">
 <input type="hidden" name="landing_page" value="">
 <input type="hidden" name="referrer" value="">
+<div class="terms-agree"><input class="terms-agree-box" id="terms-bookForm" type="checkbox" name="Terms agreement" value="Agreed to the Terms and Conditions (Last updated: December 25, 2026)" required aria-required="true" aria-describedby="terms-err-bookForm"><label for="terms-bookForm">I have read and agree to the <a href="/terms" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Terms and Conditions</a> <span class="req">*</span></label></div>
+<p class="terms-error" id="terms-err-bookForm" role="alert" hidden></p>
 <button type="submit" class="cta">Book Your Free Class</button>
 <div id="formStatus" role="status" aria-live="polite"></div>
 <p class="formnote">Fields marked * are required. We reply within 24 hours. Your details are only used to arrange your trial class.</p>
@@ -646,7 +655,7 @@ var r=f.querySelector('input[name="referrer"]');if(r&&document.referrer&&documen
 </details>
 <details>
 <summary>How does billing work?</summary>
-<p>There is no registration fee. Classes are billed upfront. Before each month begins, we'll send you an invoice for that month's upcoming classes, and we expect payment before classes start. We take e-transfer to accounting@winnyfrench.com. If a payment is overdue by a few days after you receive your invoice, there's an extra $15 late fee. We'll make sure to send reminders so you can avoid the fee.</p>
+<p>There is no registration fee. Classes are billed monthly and upfront. The invoice goes out on the 1st of each month for that month's upcoming classes, and payment is due the day the invoice is sent. We take Interac e-Transfer to accounting@winnyfrench.com. If the invoice is still unpaid, we send a reminder the next day (the 2nd). A $15 late payment fee applies once payment is four days late (the 5th for an invoice sent on the 1st).</p>
 </details>
 <details>
 <summary>What if I need to cancel a class?</summary>
@@ -699,6 +708,7 @@ var r=f.querySelector('input[name="referrer"]');if(r&&document.referrer&&documen
 <a href="/faq">FAQ</a>
 <a href="/contact">Contact</a>
 <a href="/privacy">Privacy</a>
+<a href="/terms">Terms</a>
 <a href="/fr">Français</a>
 </div>
 <div style="font-size:12px;text-transform:uppercase;letter-spacing:.1em;opacity:.5;margin-bottom:12px">Cities we serve</div>
@@ -870,5 +880,6 @@ status.textContent = 'Something went wrong. Please call or text (647) 389-4958 a
 </script>
 
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0f710da95a134018a2f9a80e820a8de6"}'></script>
-<script>(function(){var l=document.querySelector('#press .press-list');if(!l||l.dataset.ticker)return;if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;Array.prototype.slice.call(l.children).forEach(function(li){var c=li.cloneNode(true);c.setAttribute('aria-hidden','true');var a=c.querySelector('a');if(a)a.setAttribute('tabindex','-1');l.appendChild(c);});l.classList.add('is-ticker');l.dataset.ticker='1';})();</script></body>
+<script>(function(){var l=document.querySelector('#press .press-list');if(!l||l.dataset.ticker)return;if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;Array.prototype.slice.call(l.children).forEach(function(li){var c=li.cloneNode(true);c.setAttribute('aria-hidden','true');var a=c.querySelector('a');if(a)a.setAttribute('tabindex','-1');l.appendChild(c);});l.classList.add('is-ticker');l.dataset.ticker='1';})();</script><script defer src="/wf-terms.js"></script>
+</body>
 </html>

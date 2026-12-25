@@ -311,6 +311,13 @@ table.cost th,table.cost td{border:1px solid var(--line);padding:12px;text-align
 table.cost th{background:var(--navy);color:#fff}
 table.cost tr.us td{background:#eef0ff;font-weight:600}
 table.cost a{color:var(--blue)}
+
+.terms-agree{display:flex;gap:10px;align-items:flex-start;margin:4px 0 8px}
+.terms-agree input.terms-agree-box{width:18px;height:18px;margin-top:3px;flex:0 0 auto;padding:0}
+.terms-agree label{font-weight:600;font-size:13px;line-height:1.45;margin:0}
+.terms-agree a{color:var(--blue);font-weight:700}
+.terms-error{color:#E63329;font-size:13px;font-weight:600;margin:0 0 12px}
+.terms-error[hidden]{display:none}
 </style>
 <script defer src="/wf-analytics.js"></script>
 </head>
@@ -518,7 +525,7 @@ table.cost a{color:var(--blue)}
 <table class="cost">
 <thead><tr><th>Provider</th><th>Published price</th><th>Class size</th><th>Sign-up and billing terms they publish</th></tr></thead>
 <tbody>
-<tr class="us"><td>Winny French</td><td>Group classes $25/hour per student; one-on-one $35/hour, or $30/hour each when a family takes more than one one-on-one class a week</td><td>Groups of up to 3, or one-on-one</td><td>Free 30-minute trial. No registration fee. One invoice before the month begins for that month's upcoming classes, paid by e-transfer before classes start. Cancel any time before a class starts at no charge; no-shows are charged the full class rate. A $15 late fee applies if payment is overdue by a few days after the invoice (we send reminders first).</td></tr>
+<tr class="us"><td>Winny French</td><td>Group classes $25/hour per student; one-on-one $35/hour, or $30/hour each when a family takes more than one one-on-one class a week</td><td>Groups of up to 3, or one-on-one</td><td>Free 30-minute trial. No registration fee. Invoice on the 1st of each month for that month's upcoming classes; payment is due the day the invoice is sent, by Interac e-Transfer. If still unpaid, a reminder goes out the next day (the 2nd). A $15 late payment fee applies once payment is four days late (the 5th for an invoice sent on the 1st). Cancel any time before a class starts at no charge. A no-show is charged the full class rate. The late payment fee and the no-show charge are separate.</td></tr>
 <tr><td><a href="https://frenchlanguagesolutions.com/online-french-language-classes/" rel="noopener nofollow">French Language Solutions</a></td><td>Online groups from $27.50/hour (e.g., $185/month for 6 hours); private online from $52.50/hour</td><td>Groups of up to 5, or one-to-one</td><td>$20 one-time registration fee; monthly plans begin with a 12-week contract, then month-to-month (packs of 10 or 15 hours also offered)</td></tr>
 <tr><td><a href="https://www.alliance-francaise.ca/en/education/adults/private-courses" rel="noopener nofollow">Alliance Française Toronto</a></td><td>Private lessons: $90/hour for 1 student; $50/hour per person for 2; $40/hour per person for 3 (lower weekday-afternoon rates)</td><td>Private 1 to 3; groups need at least 4</td><td>Minimum 10 hours (a $10/hour surcharge applies under 10 hours); cancel at least 24 business hours ahead</td></tr>
 <tr><td><a href="https://frenchforpr.com/course-info/" rel="noopener nofollow">Toronto French Academy</a></td><td>Group $249/month for 20 one-hour classes; one-on-one $369/month for 12 classes</td><td>Groups of 6 to 8, or one-on-one</td><td>Billed monthly; $20 one-time demo class</td></tr>
@@ -695,6 +702,8 @@ table.cost a{color:var(--blue)}
 <input type="hidden" name="utm_term" value="">
 <input type="hidden" name="landing_page" value="">
 <input type="hidden" name="referrer" value="">
+<div class="terms-agree"><input class="terms-agree-box" id="terms-trial-tef" type="checkbox" name="Terms agreement" value="Agreed to the Terms and Conditions (Last updated: December 25, 2026)" required aria-required="true" aria-describedby="terms-err-trial-tef"><label for="terms-trial-tef">I have read and agree to the <a href="/terms" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Terms and Conditions</a> <span class="req">*</span></label></div>
+<p class="terms-error" id="terms-err-trial-tef" role="alert" hidden></p>
 <button type="submit" class="cta">Book my free speaking check</button>
 <div class="formStatus" role="status" aria-live="polite"></div>
 <p class="privacy-line">Fields marked * are required. We reply within 24 hours. Your details are only used to arrange your class. See our <a href="/privacy">Privacy Policy</a>.</p>
@@ -787,6 +796,7 @@ form.reset();status.style.color='#0a8a4a';status.textContent=form.dataset.succes
 <a href="/faq">FAQ</a>
 <a href="/contact">Contact</a>
 <a href="/privacy">Privacy</a>
+<a href="/terms">Terms</a>
 <a href="/fr">Français</a>
 </div>
 <small>Online French tutoring across Canada &copy; Winny French</small>
@@ -874,5 +884,6 @@ form.reset();status.style.color='#0a8a4a';status.textContent=form.dataset.succes
 /* wf-practice-pack: count Buy clicks in Plausible, like the form goals. */
 document.querySelectorAll('a[data-buy]').forEach(function(a){a.addEventListener('click',function(){if(window.plausible){window.plausible('Practice pack: buy click');}});});
 </script>
+<script defer src="/wf-terms.js"></script>
 </body>
 </html>
